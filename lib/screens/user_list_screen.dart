@@ -39,6 +39,8 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final isLandscape = constraints.maxWidth >= constraints.maxHeight;
+            final isTablet = constraints.maxWidth >= 600;
+            final showTwoColumns = isLandscape || isTablet;
 
             if (isLandscape) {
               return Padding(
@@ -57,7 +59,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                       flex: 3,
                       child: _buildUserList(
                         users: state.items,
-                        isLandscape: isLandscape,
+                        showTwoColumns: showTwoColumns,
                       ),
                     ),
                   ],
@@ -73,7 +75,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                     Expanded(
                       child: _buildUserList(
                         users: state.items,
-                        isLandscape: isLandscape,
+                        showTwoColumns: showTwoColumns,
                       ),
                     ),
                   ],
@@ -151,7 +153,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
 
   Widget _buildUserList({
     required List<UserModel> users,
-    required bool isLandscape,
+    required bool showTwoColumns,
   }) {
     // TODO: Portrait dùng 1 cột, landscape dùng 2 cột.
     // Lưu ý: kể cả users rỗng vẫn phải render widget Key('user_list').
@@ -159,7 +161,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
     return GridView.builder(
       key: const Key('user_list'),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: isLandscape ? 2 : 1,
+        crossAxisCount: showTwoColumns ? 2 : 1,
         mainAxisExtent: 104,
         crossAxisSpacing: 8,
         mainAxisSpacing: 8,
